@@ -26,19 +26,19 @@ python3 run.py
 python run.py
 ```
 
-`run.py` handles everything:
+[`run.py`](run.py) handles everything:
 
 1. Creates a virtual environment (first run only)
 2. Installs `openai`, `pdfplumber`, `pymupdf`
-3. Starts the accounting API in the background
+3. Starts [`accounting_api.py`](accounting_api.py) in the background
 4. Prompts for your OpenAI API key (hidden input, never written to disk)
-5. Runs the full pipeline against all 12 sample invoices
+5. Runs the full pipeline against all 12 invoices in [`sample_invoices/`](sample_invoices/)
 6. Prints a summary and shuts the accounting API down
 
 > **The extraction cache is committed.**
-> `results/extraction_cache.json` is included in the repository, so
-> `python3 run.py` completes without an OpenAI API key — all 12 invoices
-> are served from cache and registered instantly.
+> [`results/extraction_cache.json`](results/extraction_cache.json) is included
+> in the repository, so `python3 run.py` completes without an OpenAI API key —
+> all 12 invoices are served from cache and registered instantly.
 >
 > To perform a fresh LLM extraction (requires your own key):
 >
@@ -81,23 +81,35 @@ invoice file
                                              registered
 ```
 
+**Source files:**
+
+| File | Role |
+|---|---|
+| [`run.py`](run.py) | One-command entry point — sets up venv, starts API, runs pipeline |
+| [`main.py`](main.py) | Pipeline orchestrator — loops over invoices, prints results |
+| [`extractor.py`](extractor.py) | LLM extraction — sends invoice to GPT, returns structured JSON |
+| [`verifier.py`](verifier.py) | Math verification — recalculates totals, checks confidence scores |
+| [`registrar.py`](registrar.py) | API client — POSTs to accounting API, handles error codes |
+| [`review_server.py`](review_server.py) | Human review UI — browser interface for flagged invoices |
+| [`accounting_api.py`](accounting_api.py) | Mock accounting API (provided with assignment) |
+
 ---
 
 ## Output
 
 | Path | Contents |
 |---|---|
-| `results/results.json` | Full results for all 12 invoices |
-| `results/extraction_cache.json` | Cached LLM extractions (keyed by SHA-256) |
-| `results/review/` | Invoices requiring human action |
+| [`results/results.json`](results/results.json) | Full results for all 12 invoices |
+| [`results/extraction_cache.json`](results/extraction_cache.json) | Cached LLM extractions (keyed by SHA-256) |
+| [`results/review/`](results/review/) | Invoices requiring human action |
 
 ---
 
 ## Reviewing flagged invoices
 
 Invoices the pipeline cannot register automatically — unknown vendor, low AI
-confidence, or verification failure — are saved to `results/review/`. A
-browser-based review UI is included:
+confidence, or verification failure — are saved to [`results/review/`](results/review/).
+A browser-based review UI is included in [`review_server.py`](review_server.py):
 
 ```bash
 # The accounting API must be running first
@@ -147,11 +159,19 @@ To run against a different invoices directory:
 python3 main.py --invoices-dir /path/to/invoices
 ```
 
-The 12 sample invoices used in this assignment are bundled in `sample_invoices/`.
+The 12 sample invoices are bundled in [`sample_invoices/`](sample_invoices/).
+See [`requirements.txt`](requirements.txt) for the full dependency list.
+
+---
+
+## Submission document
+
+Written responses to all 8 sections of the assignment are in
+[`SUBMISSION.md`](SUBMISSION.md).
 
 ---
 
 ## Demo
 
-`demo.mp4` in this repository shows a complete run: pipeline execution across all
-12 invoices, the human review UI, and manual registration of the flagged invoice.
+[`demo.mp4`](demo.mp4) shows a complete run: pipeline execution across all 12
+invoices, the human review UI, and manual registration of the flagged invoice.
