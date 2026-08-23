@@ -1,10 +1,20 @@
-# Invoice Intake Automation
+<h1 align="center">Invoice Intake Automation</h1>
 
-Reads Japanese invoices (PDF and scanned images) with an LLM and registers them
-into the accounting system automatically.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/OpenAI-gpt--5.6--luna-412991?style=for-the-badge&logo=openai&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-555555?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Cost-~%240.01%20%2F%2012%20invoices-2ea44f?style=for-the-badge"/>
+</p>
 
-**Results on the 12 sample invoices:**
-10 registered automatically · 1 duplicate blocked · 1 flagged for human review
+<p align="center">
+  Reads Japanese invoices (PDF and scanned images) with an LLM and registers them into the accounting system automatically.
+</p>
+
+<p align="center">
+  <strong>Results on the 12 sample invoices:</strong><br/>
+  10 registered automatically &nbsp;·&nbsp; 1 duplicate blocked &nbsp;·&nbsp; 1 flagged for human review
+</p>
 
 ---
 
