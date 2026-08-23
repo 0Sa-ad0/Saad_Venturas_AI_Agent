@@ -174,6 +174,6 @@ Written responses to all 8 sections of the assignment are in
 
 ## Demo
 
-<video src="https://github.com/0Sa-ad0/Saad_Venturas_AI_Agent/raw/main/demo.mp4" controls width="100%"></video>
+[Watch demo →](demo.mp4)
 
 Full run: pipeline execution across all 12 invoices, the human review UI, and manual registration of the flagged invoice.
