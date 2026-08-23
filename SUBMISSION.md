@@ -21,7 +21,7 @@ That distinction shaped every decision. I did not try to automate everything —
 | Do any invoices mix 10% and 8% tax lines on the same document? | Yes, possible | invoice_08 has food and non-food lines — the system handles mixed tax codes per line |
 | What should happen to invoices from suppliers not in the partner master? | Flag for human review; do not silently skip | Failing silently is worse than failing loudly — the Accounts Payable (AP) team needs to know |
 | Is due_date ever absent from some supplier formats? | Treat as null and flag | Some of the scanned invoices had no explicit due date printed |
-| Are credit notes or supplementary invoices included? | Out of scope for v1 | Not represented in the sample data; adding them would change the schema |
+| Are credit notes or supplementary invoices included? | Out of scope for this version | Not represented in the sample data; adding them would change the schema |
 
 ## 3. Scoping decisions
 
