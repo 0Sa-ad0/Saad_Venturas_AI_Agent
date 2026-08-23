@@ -174,5 +174,6 @@ Written responses to all 8 sections of the assignment are in
 
 ## Demo
 
-[`demo.mp4`](demo.mp4) shows a complete run: pipeline execution across all 12
-invoices, the human review UI, and manual registration of the flagged invoice.
+<video src="https://github.com/0Sa-ad0/Saad_Venturas_AI_Agent/raw/main/demo.mp4" controls width="100%"></video>
+
+Full run: pipeline execution across all 12 invoices, the human review UI, and manual registration of the flagged invoice.
