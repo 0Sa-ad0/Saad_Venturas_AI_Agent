@@ -17,7 +17,7 @@ Reads Japanese invoices (PDF and scanned images) with an LLM and registers them 
 ## Requirements
 
 - Python 3.9 or newer
-- An OpenAI API key (only needed for a fresh LLM extraction — see note below)
+- An OpenAI API key (not required if using the committed cache — [see Quick start](#quick-start))
 - Windows, macOS, or Linux
 
 ---
