@@ -174,6 +174,6 @@ Written responses to all 8 sections of the assignment are in
 
 ## Demo
 
-[Watch demo →](demo.mp4)
+<video src="https://github.com/user-attachments/assets/f14a6a65-14ae-4289-8163-7bd2cd810bdc" controls width="100%"></video>
 
 Full run: pipeline execution across all 12 invoices, the human review UI, and manual registration of the flagged invoice.
