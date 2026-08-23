@@ -37,7 +37,7 @@ That distinction shaped every decision. I did not try to automate everything —
 
 **What you left out, and why**
 
-- Folder watching / email ingestion: Not requested in the client brief for v1. The pipeline accepts a directory path as input, which is the correct primitive to build on.
+- Folder watching / email ingestion: Not requested in the client brief for this assignment. The pipeline accepts a directory path as input, which is the correct primitive to build on.
 - Fuzzy supplier name matching with a suggested match (e.g. "did you mean P-1006?") for unknown vendors: the review UI currently requires the human to pick the vendor from a dropdown with no suggestion. Straightforward to add, not done given the time budget.
 
 **A verification pass before submitting**
