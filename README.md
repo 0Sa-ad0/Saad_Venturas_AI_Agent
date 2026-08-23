@@ -63,16 +63,16 @@ flowchart TD
     B -->|Text-layer PDF| C[pdfplumber\nextracts text directly]
     B -->|Scanned image| D[Read as image]
     B -->|Scanned PDF| E[PyMuPDF\nconverts page to image]
-    C --> F[AI extracts fields\ngpt-5.6-luna\ninvoice no. · vendor · total · dates · line items]
+    C --> F[AI extracts fields — gpt-5.6-luna\n• Invoice number\n• Vendor / partner code\n• Total amount and dates\n• All line items]
     D --> F
     E --> F
     F --> G[(Extraction Cache\nKeyed by file hash\nRe-runs skip the AI call)]
-    G --> H[Verifier\nRecalculates totals from line items\nAuto-corrects AI rounding errors\nFlags low AI confidence below 70%]
+    G --> H[Verifier\n• Recalculates totals from line items\n• Auto-corrects AI rounding errors\n• Flags low AI confidence below 70%]
     H -->|Passes verification| I[Submit to accounting system\nPOST /invoices :8080]
     H -->|Unknown vendor or low confidence| L([Review Queue\nresults/review/])
     I -->|Accepted| J([Registered — ACC-XXXX])
     I -->|Already exists| K([Blocked — duplicate invoice])
-    L --> M[Human Review UI\nlocalhost:8090\nSelect correct vendor · fix dates · confirm]
+    L --> M[Human Review UI — localhost:8090\n• Select correct vendor\n• Fix dates if needed\n• Confirm to register]
     M --> I
 ```
 
