@@ -126,7 +126,13 @@ Chosen over `gpt-5.6-sol` (reasoning-heavy, 25× more expensive per token)
 because invoice extraction is a schema-bound, deterministic task — not a
 reasoning problem.
 
-Cost for all 12 sample invoices: **~$0.01**
+| Scale | Cost |
+|---|---|
+| Per invoice (average) | ~$0.0012 |
+| 1,000 invoices / month | ~$1.17 |
+
+Measured from an actual run over all 12 sample invoices (34,916 input + 5,898 output tokens total).
+Scanned images cost roughly 3× more per call than text-layer PDFs due to vision token pricing.
 
 ---
 
