@@ -57,34 +57,23 @@ python run.py
 
 ## How it works
 
-```
-invoice file
-  ├── text-layer PDF  ──► pdfplumber extracts text ──► LLM text call
-  ├── scanned image   ──► raw bytes ────────────────► LLM vision call
-  └── scanned PDF     ──► PyMuPDF → PNG ────────────► LLM vision call
-                                  │
-                           extraction cache
-                           (SHA-256 per file — re-runs are free)
-                                  │
-                           verifier.py
-                           • recalculates subtotal / tax / total
-                           • auto-corrects AI rounding errors
-                           • flags low AI confidence (< 70%) for review
-                                  │
-                           POST /invoices
-                           accounting API at localhost:8080
-                                  │
-                    ┌─────────────┴──────────────┐
-                 registered                 results/review/
-                 ACC-XXXX                   (unknown vendor /
-                                             low confidence)
-                                                   │
-                                          review_server.py
-                                          http://localhost:8090
-                                          human corrects & confirms
-                                                   │
-                                            POST /invoices
-                                             registered
+```mermaid
+flowchart TD
+    A([Invoice File\nPDF or image]) --> B{How to read it?}
+    B -->|Text-layer PDF| C[pdfplumber\nextracts text directly]
+    B -->|Scanned image| D[Read as image]
+    B -->|Scanned PDF| E[PyMuPDF\nconverts page to image]
+    C --> F[AI extracts fields\ngpt-5.6-luna\ninvoice no. · vendor · total · dates · line items]
+    D --> F
+    E --> F
+    F --> G[(Extraction Cache\nKeyed by file hash\nRe-runs skip the AI call)]
+    G --> H[Verifier\nRecalculates totals from line items\nAuto-corrects AI rounding errors\nFlags low AI confidence below 70%]
+    H -->|Passes verification| I[Submit to accounting system\nPOST /invoices :8080]
+    H -->|Unknown vendor or low confidence| L([Review Queue\nresults/review/])
+    I -->|Accepted| J([Registered — ACC-XXXX])
+    I -->|Already exists| K([Blocked — duplicate invoice])
+    L --> M[Human Review UI\nlocalhost:8090\nSelect correct vendor · fix dates · confirm]
+    M --> I
 ```
 
 **Source files:**
