@@ -7,14 +7,10 @@
   <img src="https://img.shields.io/badge/Cost-~%240.01%20%2F%2012%20invoices-2ea44f?style=for-the-badge"/>
 </p>
 
-<p align="center">
-  Reads Japanese invoices (PDF and scanned images) with an LLM and registers them into the accounting system automatically.
-</p>
+Reads Japanese invoices (PDF and scanned images) with an LLM and registers them into the accounting system automatically.
 
-<p align="center">
-  <strong>Results on the 12 sample invoices:</strong><br/>
-  10 registered automatically &nbsp;·&nbsp; 1 duplicate blocked &nbsp;·&nbsp; 1 flagged for human review
-</p>
+**Results on the 12 sample invoices:**
+10 registered automatically · 1 duplicate blocked · 1 flagged for human review
 
 ---
 
