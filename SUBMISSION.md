@@ -42,7 +42,7 @@ That distinction shaped every decision. I did not try to automate everything —
 
 **A verification pass before submitting**
 
-Before submitting, I re-ran the pipeline end to end on a fresh, non-cached extraction and checked this document's own claims against what the code actually does — the same standard §5 applies to the AI's invoice output, applied to my own draft. It caught four real issues, all now fixed: `extractor.py`'s partner master was missing `registration_no`, which the prompt referenced but never received; `verifier.py` didn't validate per-line `amount`/`quantity`/`unit_price` types or catch a due-date-before-issue-date error, both enforced by the live API; `run.py` crashed if `venv/` was copied from a different OS (it was, across my Linux and Windows machines); and an earlier draft claimed the review UI and confidence scoring were cut, when both were built. Recording this rather than quietly correcting it — the assignment is about not trusting a first pass at face value, including my own.
+Before submitting, I re-ran the pipeline end to end on a fresh, non-cached extraction and checked this document's own claims against what the code actually does — the same standard (Section 5) applies to the AI's invoice output, applied to my own draft. It caught four real issues, all now fixed: `extractor.py`'s partner master was missing `registration_no`, which the prompt referenced but never received; `verifier.py` didn't validate per-line `amount`/`quantity`/`unit_price` types or catch a due-date-before-issue-date error, both enforced by the live API; `run.py` crashed if `venv/` was copied from a different OS (it was, across my Linux and Windows machines); and an earlier draft claimed the review UI and confidence scoring were cut, when both were built. Recording this rather than quietly correcting it — the assignment is about not trusting a first pass at face value, including my own.
 
 ## 4. Design and technology choices
 
@@ -86,7 +86,7 @@ I chose gpt-5.6-luna over alternatives for the following reasons:
 - Matching supplier names on invoices to entries in the partner master
 - Extracting line items including quantity, unit, unit price, amount, and tax code
 
-Separately from the invoice-reading model, I used an AI coding assistant (Claude Code) to help implement `extractor.py`/`verifier.py`/`registrar.py`/`review_server.py` from my own design, and for the pre-submission verification pass described in §3 — checking the finished code and this document against each other and against the actual API spec. Every fix it proposed was re-tested against the live accounting API and a real LLM call before I accepted it, never on the assistant's word alone — the same verify-don't-trust-at-face-value standard applied throughout this document.
+Separately from the invoice-reading model, I used an AI coding assistant (Claude Code) to help implement `extractor.py`/`verifier.py`/`registrar.py`/`review_server.py` from my own design, and for the pre-submission verification pass described in Section 3 — checking the finished code and this document against each other and against the actual API spec. Every fix it proposed was re-tested against the live accounting API and a real LLM call before I accepted it, never on the assistant's word alone — the same verify-don't-trust-at-face-value standard applied throughout this document.
 
 **How you verified the output**
 
