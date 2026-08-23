@@ -48,14 +48,13 @@ Before submitting, I re-ran the pipeline end to end on a fresh, non-cached extra
 
 **Flow:**
 
-```
-invoice file
-  → type detection (text PDF / scanned image / scanned PDF)
-  → pdfplumber (text) or PyMuPDF → PNG (scanned PDF) or raw bytes (image)
-  → gpt-5.6-luna vision or text call → JSON
-  → verifier.py (recalculate all amounts)
-  → POST /invoices
-  → result logged
+```mermaid
+flowchart LR
+    A([Invoice]) --> B[Type detection\ntext PDF · scanned PDF · image]
+    B --> C[Text or vision extraction\ngpt-5.6-luna → JSON]
+    C --> D[verifier.py\nrecalculate all amounts]
+    D --> E[POST /invoices]
+    E --> F([Result logged])
 ```
 
 **Model: gpt-5.6-luna**
