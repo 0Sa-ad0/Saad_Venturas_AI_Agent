@@ -12,6 +12,8 @@ Reads Japanese invoices (PDF and scanned images) with an LLM and registers them 
 **Results on the 12 sample invoices:**
 10 registered automatically · 1 duplicate blocked · 1 flagged for human review
 
+**→ [Read the full evaluation write-up in SUBMISSION.md](SUBMISSION.md)**
+
 ---
 
 ## Requirements
